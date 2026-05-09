@@ -1,0 +1,24 @@
+version: '3.9'
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env
+    environment:
+      - FRONTEND_URL=http://localhost:4173
+      - NODE_ENV=development
+
+  frontend:
+    build:
+      context: .
+    ports:
+      - '4173:4173'
+    env_file:
+      - .env
+    environment:
+      - VITE_API_URL=http://localhost:3000/api
+    depends_on:
+      - backend

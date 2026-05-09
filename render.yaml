@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: sentinel-ai-backend
+    env: node
+    plan: starter
+    branch: main
+    region: oregon
+    buildCommand: "cd backend && npm install"
+    startCommand: "cd backend && npm start"
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        value: https://sentinel-ai.onrender.com
+        sync: false
+      - key: NODE_ENV
+        value: production
+        sync: false
+
+  - type: static
+    name: sentinel-ai-frontend
+    env: static
+    plan: starter
+    branch: main
+    region: oregon
+    buildCommand: "npm install && npm run build"
+    publishPath: "dist"
+    envVars:
+      - key: VITE_API_URL
+        value: https://sentinel-ai-backend.onrender.com/api
+        sync: false
